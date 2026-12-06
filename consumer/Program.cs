@@ -1,8 +1,29 @@
+using Consumer;
+using MassTransit;
+
 var builder = WebApplication.CreateBuilder(args);
 
 // Add services to the container.
 // Learn more about configuring OpenAPI at https://aka.ms/aspnet/openapi
 builder.Services.AddOpenApi();
+builder.Services.AddMassTransit(config =>
+{
+    config.AddConsumer<MyConsumer>();
+    config.UsingRabbitMq((context, cfg) =>
+    {
+        cfg.Host("localhost", "/", host =>
+        {
+            host.Username("guest");
+            host.Password("guest");
+        });
+
+        cfg.ReceiveEndpoint("my-queue", endpoint =>
+        {
+            endpoint.UseInMemoryOutbox(context);
+            endpoint.ConfigureConsumer<MyConsumer>(context);
+        });
+    });
+});
 
 var app = builder.Build();
 
