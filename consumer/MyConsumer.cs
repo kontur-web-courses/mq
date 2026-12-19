@@ -1,6 +1,7 @@
 using MassTransit;
+using Models;
 
-namespace Models;
+namespace consumer;
 
 public class MyConsumer: IConsumer<Message>
 {

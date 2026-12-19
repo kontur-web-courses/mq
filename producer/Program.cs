@@ -1,5 +1,5 @@
 using MassTransit;
-using Models;
+using producer;
 
 var builder = WebApplication.CreateBuilder(args);
 
